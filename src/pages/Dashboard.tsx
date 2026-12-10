@@ -105,7 +105,7 @@ export function Dashboard() {
                   {alert.referenceMin} – {alert.referenceMax} {alert.unit}
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">
-                  {new Date(alert.measuredAt).toLocaleString()}
+                  {new Date(alert.measuredAt).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })}
                 </TableCell>
                 <TableCell>
                   <div className="flex gap-2">

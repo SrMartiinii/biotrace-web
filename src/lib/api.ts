@@ -1,6 +1,8 @@
 import { getToken, clearToken } from "./auth"
 
-const API_URL = import.meta.env.VITE_API_URL
+// URL de la API. Sin VITE_API_URL definida, la de desarrollo local
+// (si no, las peticiones irían a "undefined/api/..." y fallaría el login)
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080"
 
 export class ApiError extends Error {
   status: number
