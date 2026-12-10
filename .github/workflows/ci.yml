@@ -1,0 +1,21 @@
+# Integración continua: en cada push y pull request comprueba
+# que el código pasa el lint y que la app compila (incluye el chequeo de TypeScript).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
